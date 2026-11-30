@@ -89,9 +89,9 @@ Session Log does not use the network, has no accounts, collects nothing and send
 
 ## Install
 
-From Obsidian: Settings → Community plugins → Browse → search "Session Log".
+From Obsidian: open Settings → Community plugins. A new vault starts in Restricted mode, with no Browse button: press **Exit Restricted mode** (not **Turn on and reload**, which turns Restricted mode back on). Then press **Browse**, search "Session Log", press **Install**, then **Enable**.
 
-By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest release into `<your vault>/.obsidian/plugins/session-log/`, then enable it under Community plugins.
+By hand: download `main.js`, `manifest.json` and `styles.css` from [the latest release](https://github.com/WickedCreativeSystems/session-log/releases/latest) into `<your vault>/.obsidian/plugins/session-log/`. Make the `plugins` and `session-log` folders if they aren't there. `.obsidian` is a hidden folder, so turn on hidden files in your file manager to see it. Then open Settings → Community plugins, press **Exit Restricted mode** if it shows, press the reload button (the circular-arrow icon) next to Installed plugins, and switch Session Log on.
 
 ## Also from this maker
 
@@ -103,6 +103,8 @@ By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest releas
 
 ## Source
 
+https://github.com/walkertbrown/session-log
+
 ## On your players' phones
 
 [DM Screen](https://github.com/walkertbrown/dm-screen), from the same maker, puts the table on your players' phones: the turn order, the battle map, the clocks and the rolls. They open a link or a QR code in any phone browser, with nothing to install. DM Screen is paid ($12 once, on itch.io) with a free one-hour trial. Session Log stays free.
@@ -110,8 +112,6 @@ By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest releas
 ## Playing alone
 
 [Solo Oracle](https://github.com/walkertbrown/solo-oracle), from the same maker, is for games with no GM: ask it yes or no, frame scenes, keep threads and people, and roll on your own tables, with every answer written into the note. It's free.
-
-https://github.com/walkertbrown/session-log
 
 ## Build
 
