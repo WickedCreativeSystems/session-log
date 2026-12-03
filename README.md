@@ -122,3 +122,7 @@ npm run build
 ```
 
 MIT licensed.
+
+## All four paid tools for $20
+
+[The Tabletop Toolkit](https://bulkhead.bananafest-destiny.com/go/bundle/session-log) on itch has DM Screen, Mapsmith Pro, Solo Oracle Pro and Bulkhead (a starship deck-plan maker). Bought one by one they cost $36. Together they are $20 until 1 January.
