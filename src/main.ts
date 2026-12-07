@@ -207,6 +207,7 @@ export default class SessionLogPlugin extends Plugin {
 // The input with quick tags, used by the block and by the command's modal.
 class EntryForm {
 	private on = new Set<string>();
+	private chips = new Map<string, HTMLElement>();
 	input!: HTMLInputElement;
 
 	constructor(
@@ -239,8 +240,8 @@ class EntryForm {
 		for (const t of tags) {
 			const chip = bar.createEl('button', { cls: 'sl-tag' });
 			chip.createSpan({ cls: 'sl-tag-name', text: '#' + t });
-			const n = this.counts[t] ?? 0;
-			if (n) chip.createSpan({ cls: 'sl-tag-count', text: String(n) });
+			this.chips.set(t, chip);
+			this.showCount(t);
 			chip.setAttr('aria-pressed', 'false');
 			chip.addEventListener('click', () => {
 				if (this.on.has(t)) this.on.delete(t);
@@ -252,6 +253,16 @@ class EntryForm {
 		}
 	}
 
+	private showCount(t: string) {
+		const chip = this.chips.get(t);
+		if (!chip) return;
+		const n = this.counts[t] ?? 0;
+		let span = chip.querySelector<HTMLElement>('.sl-tag-count');
+		if (!n) { span?.remove(); return; }
+		span ??= chip.createSpan({ cls: 'sl-tag-count' });
+		span.setText(String(n));
+	}
+
 	async submit() {
 		const text = this.input.value;
 		if (!text.trim()) return;
@@ -260,6 +271,9 @@ class EntryForm {
 			new Notice('Could not find the session log in this note.');
 			return;
 		}
+		// the chips' numbers count this session's entries, so the one just logged counts too
+		const added = tagCounts([{ text: formatEntry(text, [...this.on]) }], [...this.chips.keys()]);
+		for (const [t, n] of Object.entries(added)) if (n) { this.counts[t] = (this.counts[t] ?? 0) + n; this.showCount(t); }
 		this.input.value = '';
 		this.on.clear();
 		this.el.querySelectorAll('.sl-tag.is-on').forEach((c) => {

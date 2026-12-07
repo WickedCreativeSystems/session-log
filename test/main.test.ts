@@ -56,6 +56,16 @@ describe('session-log block', () => {
 		expect(el.querySelector('.sl-tag.is-on')).toBeNull();
 	});
 
+	it('counts the entry just logged on its tag chips, chosen or typed', async () => {
+		const { el, type } = await setup();
+		const tags = () => Array.from(el.querySelectorAll('.sl-tag')).map((t) => t.textContent);
+		el.querySelectorAll<HTMLElement>('.sl-tag')[0]!.click();
+		await type('Met [[Old Wenna]]');
+		expect(tags()).toEqual(['#npc1', '#loot', '#quest', '#clue', '#place1']);
+		await type('The mill is shut #place #clue');
+		expect(tags()).toEqual(['#npc1', '#loot', '#quest', '#clue1', '#place2']);
+	});
+
 	it('follows the clock settings', async () => {
 		const { plugin, content, type } = await setup();
 		plugin.settings.clock24 = false;
